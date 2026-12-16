@@ -1,0 +1,86 @@
+#include <iostream>
+#include <string>
+
+using namespace std;
+
+
+class PercentageException {
+public:
+    string message;
+    public:
+    PercentageException(string msg) {
+        message = msg;
+    }
+    void showError()  {
+        cout << "Percentage Error: " << message << endl;
+    }
+};
+
+class PhoneNumberException {
+public:
+    string message;
+    PhoneNumberException(string msg) {
+        message = msg;
+    }
+    void showError()  {
+        cout << "Phone Number Error: " << message << endl;
+    }
+};
+
+// Student class
+class Student {
+private:
+    string name;
+    float percentage;
+    string phone_number;
+
+public:
+    void setDetails() {
+        cout << "Enter Student Name: ";
+        getline(cin, name);
+
+        cout << "Enter Percentage: ";
+        cin >> percentage;
+        if (percentage > 100) {
+            throw PercentageException("Percentage cannot be greater than 100.");
+        }
+
+        cout << "Enter Phone Number: ";
+        cin >> phone_number;
+
+        int digitCount = 0;
+        for (int i = 0; i < phone_number.length(); i++) {
+            if (phone_number[i] >= '0' && phone_number[i] <= '9') {
+                digitCount++;
+            }
+        }
+
+        if (digitCount > 10) {
+            throw PhoneNumberException("Phone number cannot have more than 10 digits.");
+        }
+    }
+ 
+    void displayDetails() const {
+        cout << "\n--- Valid Student Information ---" << endl;
+        cout << "Name         : " << name << endl;
+        cout << "Percentage   : " << percentage << "%" << endl;
+        cout << "Phone Number : " << phone_number << endl;
+    }
+};
+
+int main() {
+    Student s;
+
+    try {
+        s.setDetails();
+        s.displayDetails();
+    }
+    catch (const PercentageException& e) {
+        e.showError();
+    }
+    catch (const PhoneNumberException& e) {
+        e.showError();
+    }
+
+    return 0;
+}
